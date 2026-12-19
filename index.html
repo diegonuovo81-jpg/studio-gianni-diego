@@ -120,4 +120,139 @@
     <input id="evCitta" type="text" placeholder="Es. Volla (Napoli)">
     <label>Numero di invitati (circa)</label>
     <input id="evInvitati" type="text" inputmode="numeric" placeholder="Es. 80">
-    
+        <label>Cantante preferito (facoltativo)</label>
+    <input id="evCantante" type="text" placeholder="Se hai già un nome in mente">
+    <label>Note (facoltativo)</label>
+    <textarea id="evNote" rows="3" placeholder="Orario, tipo di musica, altre richieste…"></textarea>
+
+    <div class="check"><input type="checkbox" id="evConsenso"><span>Acconsento a essere ricontattato da Gianni &amp; Diego per questa richiesta.</span></div>
+
+    <button class="btn blue" type="button" onclick="preparaEvento()">📋 Prepara la scheda evento</button>
+    <div class="err" id="erroreEvento"></div>
+    <div id="schedaEvento"></div>
+    <a class="btn green" id="inviaEvento" href="#" style="display:none">💬 Invia a Diego su WhatsApp</a>
+    <a class="btn green" id="inviaEventoGianni" href="#" style="display:none">💬 Invia a Gianni su WhatsApp</a>
+    <button class="btn ghost" id="copiaEvento" type="button" onclick="copiaSchedaEvento()" style="display:none">Copia la scheda</button>
+    <p style="margin-top:10px;font-size:15px;color:#cfe0ff">Niente viene inviato finché non tocchi tu il pulsante WhatsApp. Nessun prezzo è promesso in questa pagina.</p>
+  </div>
+
+  <div class="card">
+    <h2>Altri servizi</h2>
+    <a class="btn green" href="https://wa.me/393514358403?text=Ciao%20Diego%2C%20vorrei%20informazioni%20per%20il%20rinnovo%20della%20patente.%20Mi%20dici%20documenti%20e%20appuntamento%3F">🪪 Rinnovo patente: scrivi a Diego</a>
+    <a class="btn green" href="https://wa.me/393773977691?text=Ciao%20Gianni%2C%20vorrei%20informazioni%20per%20il%20rinnovo%20della%20patente.%20Mi%20dici%20documenti%20e%20appuntamento%3F">🪪 Rinnovo patente: scrivi a Gianni</a>
+    <a class="btn green" href="https://wa.me/393773977691?text=Ciao%20Gianni%2C%20vorrei%20informazioni%20per%20un%20passaggio%20di%20propriet%C3%A0.%20Mi%20dici%20documenti%20e%20costi%3F">📄 Chiedi per il passaggio di proprietà</a>
+    <a class="btn green" href="https://wa.me/393773977691?text=Ciao%20Gianni%2C%20vorrei%20informazioni%20sulla%20compravendita%20auto.">🚙 Compravendita auto</a>
+    <a class="btn green" href="https://wa.me/393773977691?text=Ciao%20Gianni%2C%20vorrei%20informazioni%20sui%20servizi%20CAF.">🧾 Servizi CAF</a>
+    <a class="btn green" href="https://wa.me/393773977691?text=Ciao%20Gianni%2C%20vorrei%20informazioni%20sui%20servizi%20legali.">⚖️ Servizi legali</a>
+    <a class="btn green" href="https://wa.me/393773977691?text=Ciao%20Gianni%2C%20vorrei%20informazioni%20sull%27assicurazione%20casa.">🏠 Assicurazione casa</a>
+  </div>
+
+  <p class="foot">Studio Digitale Gianni &amp; Diego<br>Richieste scritte a Diego: +39 351 435 8403 · Agenzia Gianni: +39 377 397 7691<br>Trasparenza · Efficienza · Affidabilità</p>
+</div>
+
+<div class="bar">
+  <a href="https://wa.me/393773977691?text=Ciao%20Gianni%2C%20ti%20scrivo%20dallo%20Studio%20Digitale%20Gianni%20%26%20Diego.">💬 Scrivi a Gianni su WhatsApp</a>
+</div>
+
+<script>
+var testoScheda = "";
+function val(id){ return document.getElementById(id).value.trim(); }
+function dataIt(v){
+  if(!v) return "—";
+  var p = v.split("-");
+  return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : v;
+}
+function prepara(){
+  var errore = document.getElementById("errore");
+  var nome = val("nome"), telefono = val("telefono"), targa = val("targa").toUpperCase();
+  var consenso = document.getElementById("consenso").checked;
+  if(!nome || !telefono || !targa){
+    errore.textContent = "Compila nome, telefono WhatsApp e targa, poi tocca di nuovo “Prepara la scheda”.";
+    errore.style.display = "block"; return;
+  }
+  if(!consenso){
+    errore.textContent = "Metti la spunta al consenso per essere ricontattato, poi tocca di nuovo “Prepara la scheda”.";
+    errore.style.display = "block"; return;
+  }
+  errore.style.display = "none";
+  var garanzie = [];
+  var boxes = document.querySelectorAll(".gar");
+  for(var i = 0; i < boxes.length; i++){ if(boxes[i].checked) garanzie.push(boxes[i].value); }
+  testoScheda =
+    "RICHIESTA PREVENTIVO ASSICURATIVO\n" +
+    "Studio Digitale Gianni & Diego\n\n" +
+    "Nome: " + nome + "\n" +
+    "Telefono WhatsApp: " + telefono + "\n" +
+    "Targa: " + targa + "\n" +
+    "Data di nascita proprietario: " + dataIt(val("nascita")) + "\n" +
+    "Classe di merito: " + (val("classe") || "—") + "\n" +
+    "Prima classe (Bersani): " + val("bersani") + "\n" +
+    "Anni senza sinistri: " + (val("anni") || "—") + "\n" +
+    "Scadenza polizza attuale: " + dataIt(val("scadenza")) + "\n" +
+    "Garanzie desiderate: " + (garanzie.length ? garanzie.join(", ") : "RCA") + "\n\n" +
+    "Acconsento a essere ricontattato per questa richiesta.";
+  var scheda = document.getElementById("scheda");
+  scheda.textContent = testoScheda;
+  scheda.style.display = "block";
+  var invia = document.getElementById("invia");
+  invia.href = "https://wa.me/393514358403?text=" + encodeURIComponent("Ciao Diego, ti invio la mia richiesta dallo Studio Digitale Gianni & Diego, da inoltrare a Gianni.\n\n" + testoScheda);
+  invia.style.display = "block";
+  var inviaG=document.getElementById("inviaGianni"); inviaG.href="https://wa.me/393773977691?text="+encodeURIComponent("Ciao Gianni, ti invio la mia richiesta dallo Studio Digitale Gianni & Diego.\n\n"+testoScheda); inviaG.style.display="block";
+  document.getElementById("copia").style.display = "block";
+  scheda.scrollIntoView({behavior:"smooth", block:"center"});
+}
+function copiaScheda(){
+  if(!testoScheda) return;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(testoScheda).then(function(){
+      document.getElementById("copia").textContent = "✅ Scheda copiata";
+    });
+  }
+}
+var testoSchedaEvento = "";
+function preparaEvento(){
+  var errore = document.getElementById("erroreEvento");
+  var nome = val("evNome"), telefono = val("evTelefono"), tipo = val("evTipo");
+  if(!nome || !telefono || !tipo){
+    errore.textContent = "Compila nome, telefono WhatsApp e tipo di evento, poi tocca di nuovo “Prepara la scheda evento”.";
+    errore.style.display = "block"; return;
+  }
+  if(!document.getElementById("evConsenso").checked){
+    errore.textContent = "Metti la spunta al consenso per essere ricontattato, poi tocca di nuovo “Prepara la scheda evento”.";
+    errore.style.display = "block"; return;
+  }
+  errore.style.display = "none";
+  testoSchedaEvento =
+    "RICHIESTA EVENTO / CERIMONIA / CANTANTI\n" +
+    "Studio Digitale Gianni & Diego\n\n" +
+    "Nome: " + nome + "\n" +
+    "Telefono WhatsApp: " + telefono + "\n" +
+    "Tipo di evento: " + tipo + "\n" +
+    "Data: " + dataIt(val("evData")) + "\n" +
+    "Città / luogo: " + (val("evCitta") || "—") + "\n" +
+    "Invitati (circa): " + (val("evInvitati") || "—") + "\n" +
+    "Cantante preferito: " + (val("evCantante") || "—") + "\n" +
+    "Note: " + (val("evNote") || "—") + "\n\n" +
+    "Acconsento a essere ricontattato per questa richiesta. Disponibilità e preventivo da confermare.";
+  var scheda = document.getElementById("schedaEvento");
+  scheda.textContent = testoSchedaEvento;
+  scheda.style.display = "block";
+  var invia = document.getElementById("inviaEvento");
+  invia.href = "https://wa.me/393514358403?text=" + encodeURIComponent("Ciao Diego, ti invio la mia richiesta evento dallo Studio Digitale Gianni & Diego, da inoltrare a Gianni.\n\n" + testoSchedaEvento);
+  invia.style.display = "block";
+  var inviaEG=document.getElementById("inviaEventoGianni"); inviaEG.href="https://wa.me/393773977691?text="+encodeURIComponent("Ciao Gianni, ti invio la mia richiesta evento dallo Studio Digitale Gianni & Diego.\n\n"+testoSchedaEvento); inviaEG.style.display="block";
+  document.getElementById("copiaEvento").style.display = "block";
+  scheda.scrollIntoView({behavior:"smooth", block:"center"});
+}
+function copiaSchedaEvento(){
+  if(!testoSchedaEvento) return;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(testoSchedaEvento).then(function(){
+      document.getElementById("copiaEvento").textContent = "✅ Scheda copiata";
+    });
+  }
+}
+</script>
+</body>
+</html>
+
