@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gianni &amp; Diego — Studio Assicurativo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 512 512%27%3E%3Crect width=%27512%27 height=%27512%27 rx=%2796%27 fill=%27%23071a3a%27/%3E%3Ccircle cx=%27256%27 cy=%27256%27 r=%27200%27 fill=%27none%27 stroke=%27%23d4af37%27 stroke-width=%2720%27/%3E%3Ctext x=%27256%27 y=%27300%27 text-anchor=%27middle%27 font-family=%27Arial%27 font-size=%27150%27 font-weight=%27bold%27 fill=%27%23d4af37%27%3EGD%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#071a3a">
+<meta name="mobile-web-app-capable" content="yes">
+
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Arial,Helvetica,sans-serif;background:#071a3a;color:#fff;line-height:1.5}
+  .wrap{max-width:640px;margin:0 auto;padding:20px 16px 110px}
+  .logo{width:84px;height:84px;border:3px solid #d4af37;border-radius:50%;margin:18px auto 10px;
+        display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:bold;color:#d4af37}
+  h1{text-align:center;font-size:28px;color:#fff}
+  h1 span{color:#d4af37}
+  .sub{text-align:center;color:#cfe0ff;margin:8px 0 4px;font-size:17px}
+  .help{background:#0d2a5c;border:1px solid #d4af37;border-radius:12px;padding:12px 14px;margin:16px 0;font-size:15px}
+  .card{background:#0d2a5c;border-radius:16px;padding:18px;margin:16px 0}
+  h2{color:#d4af37;font-size:21px;margin-bottom:12px}
+  label{display:block;margin:14px 0 6px;font-size:16px}
+  input,select,textarea{width:100%;padding:14px;font-size:17px;border-radius:10px;border:2px solid #35558f;background:#fff;color:#111}
+  .check{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:16px}
+  .check input{width:24px;height:24px;flex:0 0 auto;margin-top:2px}
+  .btn{display:block;width:100%;text-align:center;text-decoration:none;border:none;cursor:pointer;
+       padding:17px 14px;margin:12px 0;border-radius:14px;font-size:18px;font-weight:bold}
+  .gold{background:#d4af37;color:#071a3a}
+  .blue{background:#1f6feb;color:#fff}
+  .green{background:#25d366;color:#06351a}
+  .ghost{background:transparent;color:#fff;border:2px solid #d4af37}
+  #scheda,#schedaEvento{display:none;background:#fff;color:#111;border-radius:12px;padding:16px;white-space:pre-wrap;font-size:16px;margin-top:14px}
+  .err,.errEvento{display:none;background:#7a1220;border-radius:10px;padding:12px;margin-top:12px;font-size:16px}
+  .foot{text-align:center;color:#9db8e8;font-size:14px;margin-top:22px}
+  .bar{position:fixed;left:0;right:0;bottom:0;background:#05122a;padding:10px 14px}
+  .bar a{display:block;max-width:640px;margin:0 auto;text-align:center;background:#25d366;color:#06351a;
+         text-decoration:none;font-weight:bold;font-size:18px;padding:15px;border-radius:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo">GD</div>
+  <h1>Gianni <span>&amp;</span> Diego</h1>
+  <p class="sub">Studio Assicurativo — Volla (Napoli)</p>
+  <p class="sub">Assicurazioni · Rinnovo patente · Passaggi di proprietà<br>Compravendita auto · CAF · Legale · Casa<br>Eventi · Cerimonie · Cantanti</p>
+
+  <div class="help">📱 <b>Se apri questa pagina da WhatsApp e un pulsante non risponde</b>, tocca i tre puntini in alto e scegli <b>“Apri nel browser”</b>: da lì funziona tutto.</div>
+
+  <a class="btn gold" href="#preventivo">🚗 Richiedi preventivo assicurativo</a>
+  <a class="btn ghost" href="#eventi">🎤 Eventi, cerimonie e cantanti</a>
+
+  <div class="card" id="preventivo">
+    <h2>Preventivo assicurativo</h2>
+    <p>Compila pochi dati: lo Studio prepara una scheda ordinata da inviare a Diego o a Gianni su WhatsApp, a tua scelta. Diego raccoglie e ordina le richieste scritte e le inoltra a Gianni: il preventivo vero lo prepara Gianni dopo aver verificato dati e documenti. Diego non vende polizze e non promette prezzi.</p>
+
+    <label>Nome e cognome</label>
+    <input id="nome" type="text" autocomplete="name" placeholder="Es. Mario Rossi">
+    <label>Telefono WhatsApp</label>
+    <input id="telefono" type="tel" autocomplete="tel" placeholder="Es. 333 1234567">
+    <label>Targa del veicolo</label>
+    <input id="targa" type="text" placeholder="Es. AB123CD" style="text-transform:uppercase">
+    <label>Data di nascita del proprietario</label>
+    <input id="nascita" type="date">
+    <label>Classe di merito</label>
+    <input id="classe" type="text" inputmode="numeric" placeholder="Es. 1">
+    <label>Prima classe (legge Bersani)?</label>
+    <select id="bersani">
+      <option value="Non so">Non so</option>
+      <option value="Sì">Sì</option>
+      <option value="No">No</option>
+    </select>
+    <label>Anni senza sinistri</label>
+    <input id="anni" type="text" inputmode="numeric" placeholder="Es. 5">
+    <label>Scadenza polizza attuale</label>
+    <input id="scadenza" type="date">
+
+    <label><b>Garanzie desiderate</b></label>
+    <div class="check"><input type="checkbox" class="gar" value="RCA" checked><span>RCA (obbligatoria)</span></div>
+    <div class="check"><input type="checkbox" class="gar" value="Furto e incendio"><span>Furto e incendio</span></div>
+    <div class="check"><input type="checkbox" class="gar" value="Assistenza stradale"><span>Assistenza stradale</span></div>
+    <div class="check"><input type="checkbox" class="gar" value="Cristalli"><span>Cristalli</span></div>
+    <div class="check"><input type="checkbox" class="gar" value="Infortuni conducente"><span>Infortuni conducente</span></div>
+    <div class="check"><input type="checkbox" class="gar" value="Tutela legale"><span>Tutela legale</span></div>
+    <div class="check"><input type="checkbox" class="gar" value="Kasko / collisione"><span>Kasko / collisione</span></div>
+
+    <div class="check"><input type="checkbox" id="consenso"><span>Acconsento a essere ricontattato da Gianni &amp; Diego per questa richiesta.</span></div>
+
+    <button class="btn blue" type="button" onclick="prepara()">📋 Prepara la scheda</button>
+    <div class="err" id="errore"></div>
+    <div id="scheda"></div>
+    <a class="btn green" id="invia" href="#" style="display:none">💬 Invia a Diego su WhatsApp</a>
+    <a class="btn green" id="inviaGianni" href="#" style="display:none">💬 Invia a Gianni su WhatsApp</a>
+    <button class="btn ghost" id="copia" type="button" onclick="copiaScheda()" style="display:none">Copia la scheda</button>
+    <p style="margin-top:10px;font-size:15px;color:#cfe0ff">Niente viene inviato finché non tocchi tu il pulsante WhatsApp. Non inviare password o codici.</p>
+  </div>
+
+
+  <div class="card" id="eventi">
+    <h2>🎤 Eventi, cerimonie e cantanti</h2>
+    <p>Gianni organizza eventi e porta i cantanti sul posto per matrimoni, compleanni, cerimonie, feste private e serate nei locali.</p><p style="margin:12px 0;padding:14px;border:2px solid #d4af37;border-radius:12px;text-align:center"><b style="color:#d4af37;font-size:20px">🎤 Luciano Caldore &amp; Manuel</b><br>Management Gianny Gala</p><p>Compila pochi dati: lo Studio prepara una scheda ordinata da inviare a Diego o a Gianni su WhatsApp, a tua scelta. Disponibilità e preventivo li conferma Gianni.</p>
+
+    <label>Nome e cognome</label>
+    <input id="evNome" type="text" autocomplete="name" placeholder="Es. Mario Rossi">
+    <label>Telefono WhatsApp</label>
+    <input id="evTelefono" type="tel" autocomplete="tel" placeholder="Es. 333 1234567">
+    <label>Tipo di evento</label>
+    <select id="evTipo">
+      <option value="">Scegli…</option>
+      <option>Matrimonio</option>
+      <option>Compleanno</option>
+      <option>Cerimonia</option>
+      <option>Festa privata</option>
+      <option>Serata in un locale</option>
+      <option>Altro evento</option>
+    </select>
+    <label>Data dell'evento</label>
+    <input id="evData" type="date">
+    <label>Città / luogo</label>
+    <input id="evCitta" type="text" placeholder="Es. Volla (Napoli)">
+    <label>Numero di invitati (circa)</label>
+    <input id="evInvitati" type="text" inputmode="numeric" placeholder="Es. 80">    <label>Cantante preferito (facoltativo)</label>
+    <input id="evCantante" type="text" placeholder="Se hai già un nome in mente">
+    <label>Note (facoltativo)</label>
+    <textarea id="evNote" rows="3" placeholder="Orario, tipo di musica, altre richieste…"></textarea>
+
+    <div class="check"><input type="checkbox" id="evConsenso"><span>Acconsento a essere ricontattato da Gianni &amp; Diego per questa richiesta.</span></div>
+
+    <button class="btn blue" type="button" onclick="preparaEvento()">📋 Prepara la scheda evento</button>
+    <div class="err" id="erroreEvento"></div>
+    <div id="schedaEvento"></div>
+    <a class="btn green" id="inviaEvento" href="#" style="display:none">💬 Invia a Diego su WhatsApp</a>
+    <a class="btn green" id="inviaEventoGianni" href="#" style="display:none">💬 Invia a Gianni su WhatsApp</a>
+    <button class="btn ghost" id="copiaEvento" type="button" onclick="copiaSchedaEvento()" style="display:none">Copia la scheda</button>
+    <p style="margin-top:10px;font-size:15px;color:#cfe0ff">Niente viene inviato finché non tocchi tu il pulsante WhatsApp. Nessun prezzo è promesso in questa pagina.</p>
+  </div>
+
+  <div class="card">
+    <h2>Altri servizi</h2>
+    <a class="btn green" href="https://wa.me/393514358403?text=Ciao%20Diego%2C%20vorrei%20informazioni%20per%20il%20rinnovo%20della%20patente.%20Mi%20dici%20documenti%20e%20appuntamento%3F">🪪 Rinnovo patente: scrivi a Diego</a>
+    <a class="btn green" href="https://wa.me/393773977691?text=Ciao%20Gianni%2C%20vorrei%20informazioni%20per%20il%20rinnovo%20della%20patente.%20Mi%20dici%20documenti%20e%20appuntamento%3F">🪪 Rinnovo patente: scrivi a Gianni</a>
+    <a class="btn green" href="https://wa.me/393773977691?text=Ciao%20Gianni%2C%20vorrei%20informazioni%20per%20un%20passaggio%20di%20propriet%C3%A0.%20Mi%20dici%20documenti%20e%20costi%3F">📄 Chiedi per il passaggio di proprietà</a>
+    <a class="btn green" href="https://wa.me/393773977691?text=Ciao%20Gianni%2C%20vorrei%20informazioni%20sulla%20compravendita%20auto.">🚙 Compravendita auto</a>
+    <a class="btn green" href="https://wa.me/393773977691?text=Ciao%20Gianni%2C%20vorrei%20informazioni%20sui%20servizi%20CAF.">🧾 Servizi CAF</a>
+    <a class="btn green" href="https://wa.me/393773977691?text=Ciao%20Gianni%2C%20vorrei%20informazioni%20sui%20servizi%20legali.">⚖️ Servizi legali</a>
+    <a class="btn green" href="https://wa.me/393773977691?text=Ciao%20Gianni%2C%20vorrei%20informazioni%20sull%27assicurazione%20casa.">🏠 Assicurazione casa</a>
+  </div>
+
+  <p class="foot">Studio Digitale Gianni &amp; Diego<br>Richieste scritte a Diego: +39 351 435 8403 · Agenzia Gianni: +39 377 397 7691<br>Trasparenza · Efficienza · Affidabilità</p>
+</div>
+
+<div class="bar">
+  <a href="https://wa.me/393773977691?text=Ciao%20Gianni%2C%20ti%20scrivo%20dallo%20Studio%20Digitale%20Gianni%20%26%20Diego.">💬 Scrivi a Gianni su WhatsApp</a>
+</div>
+
+<script>
+var testoScheda = "";
+function val(id){ return document.getElementById(id).value.trim(); }
+function dataIt(v){
+  if(!v) return "—";
+  var p = v.split("-");
+  return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : v;
+}
+function prepara(){
+  var errore = document.getElementById("errore");
+  var nome = val("nome"), telefono = val("telefono"), targa = val("targa").toUpperCase();
+  var consenso = document.getElementById("consenso").checked;
+  if(!nome || !telefono || !targa){
+    errore.textContent = "Compila nome, telefono WhatsApp e targa, poi tocca di nuovo “Prepara la scheda”.";
+    errore.style.display = "block"; return;
+  }
+  if(!consenso){
+    errore.textContent = "Metti la spunta al consenso per essere ricontattato, poi tocca di nuovo “Prepara la scheda”.";
+    errore.style.display = "block"; return;
+  }
+  errore.style.display = "none";
+  var garanzie = [];
+  var boxes = document.querySelectorAll(".gar");
+  for(var i = 0; i < boxes.length; i++){ if(boxes[i].checked) garanzie.push(boxes[i].value); }
+  testoScheda =
+    "RICHIESTA PREVENTIVO ASSICURATIVO\n" +
+    "Studio Digitale Gianni & Diego\n\n" +
+    "Nome: " + nome + "\n" +
+    "Telefono WhatsApp: " + telefono + "\n" +
+    "Targa: " + targa + "\n" +
+    "Data di nascita proprietario: " + dataIt(val("nascita")) + "\n" +
+    "Classe di merito: " + (val("classe") || "—") + "\n" +
+    "Prima classe (Bersani): " + val("bersani") + "\n" +
+    "Anni senza sinistri: " + (val("anni") || "—") + "\n" +
+    "Scadenza polizza attuale: " + dataIt(val("scadenza")) + "\n" +
+    "Garanzie desiderate: " + (garanzie.length ? garanzie.join(", ") : "RCA") + "\n\n" +
+    "Acconsento a essere ricontattato per questa richiesta.";
+  var scheda = document.getElementById("scheda");
+  scheda.textContent = testoScheda;
+  scheda.style.display = "block";
+  var invia = document.getElementById("invia");
+  invia.href = "https://wa.me/393514358403?text=" + encodeURIComponent("Ciao Diego, ti invio la mia richiesta dallo Studio Digitale Gianni & Diego, da inoltrare a Gianni.\n\n" + testoScheda);
+  invia.style.display = "block";
+  var inviaG=document.getElementById("inviaGianni"); inviaG.href="https://wa.me/393773977691?text="+encodeURIComponent("Ciao Gianni, ti invio la mia richiesta dallo Studio Digitale Gianni & Diego.\n\n"+testoScheda); inviaG.style.display="block";
+  document.getElementById("copia").style.display = "block";
+  scheda.scrollIntoView({behavior:"smooth", block:"center"});
+}
+function copiaScheda(){
+  if(!testoScheda) return;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(testoScheda).then(function(){
+      document.getElementById("copia").textContent = "✅ Scheda copiata";
+    });
+  }
+}
+var testoSchedaEvento = "";
+function preparaEvento(){
+  var errore = document.getElementById("erroreEvento");
+  var nome = val("evNome"), telefono = val("evTelefono"), tipo = val("evTipo");
+  if(!nome || !telefono || !tipo){
+    errore.textContent = "Compila nome, telefono WhatsApp e tipo di evento, poi tocca di nuovo “Prepara la scheda evento”.";
+    errore.style.display = "block"; return;
+  }
+  if(!document.getElementById("evConsenso").checked){
+    errore.textContent = "Metti la spunta al consenso per essere ricontattato, poi tocca di nuovo “Prepara la scheda evento”.";
+    errore.style.display = "block"; return;
+  }
+  errore.style.display = "none";
+  testoSchedaEvento =
+    "RICHIESTA EVENTO / CERIMONIA / CANTANTI\n" +
+    "Studio Digitale Gianni & Diego\n\n" +
+    "Nome: " + nome + "\n" +
+    "Telefono WhatsApp: " + telefono + "\n" +
+    "Tipo di evento: " + tipo + "\n" +
+    "Data: " + dataIt(val("evData")) + "\n" +
+    "Città / luogo: " + (val("evCitta") || "—") + "\n" +
+    "Invitati (circa): " + (val("evInvitati") || "—") + "\n" +
+    "Cantante preferito: " + (val("evCantante") || "—") + "\n" +
+    "Note: " + (val("evNote") || "—") + "\n\n" +
+    "Acconsento a essere ricontattato per questa richiesta. Disponibilità e preventivo da confermare.";
+  var scheda = document.getElementById("schedaEvento");
+  scheda.textContent = testoSchedaEvento;
+  scheda.style.display = "block";
+  var invia = document.getElementById("inviaEvento");
+  invia.href = "https://wa.me/393514358403?text=" + encodeURIComponent("Ciao Diego, ti invio la mia richiesta evento dallo Studio Digitale Gianni & Diego, da inoltrare a Gianni.\n\n" + testoSchedaEvento);
+  invia.style.display = "block";
+  var inviaEG=document.getElementById("inviaEventoGianni"); inviaEG.href="https://wa.me/393773977691?text="+encodeURIComponent("Ciao Gianni, ti invio la mia richiesta evento dallo Studio Digitale Gianni & Diego.\n\n"+testoSchedaEvento); inviaEG.style.display="block";
+  document.getElementById("copiaEvento").style.display = "block";
+  scheda.scrollIntoView({behavior:"smooth", block:"center"});
+}
+function copiaSchedaEvento(){
+  if(!testoSchedaEvento) return;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(testoSchedaEvento).then(function(){
+      document.getElementById("copiaEvento").textContent = "✅ Scheda copiata";
+    });
+  }
+}
+</script>
+</body>
+</html>
+
+    
