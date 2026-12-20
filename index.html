@@ -32,6 +32,9 @@
   .ghost{background:transparent;color:#fff;border:2px solid #d4af37}
   #scheda,#schedaEvento{display:none;background:#fff;color:#111;border-radius:12px;padding:16px;white-space:pre-wrap;font-size:16px;margin-top:14px}
   .err,.errEvento{display:none;background:#7a1220;border-radius:10px;padding:12px;margin-top:12px;font-size:16px}
+  .steps{margin:12px 0 12px 22px;font-size:16px}
+  .steps li{margin:8px 0}
+  .note{background:#071a3a;border:1px solid #35558f;border-radius:12px;padding:12px 14px;margin:14px 0;font-size:15px;color:#cfe0ff}
   .foot{text-align:center;color:#9db8e8;font-size:14px;margin-top:22px}
   .bar{position:fixed;left:0;right:0;bottom:0;background:#05122a;padding:10px 14px}
   .bar a{display:block;max-width:640px;margin:0 auto;text-align:center;background:#25d366;color:#06351a;
@@ -48,11 +51,12 @@
   <div class="help">📱 <b>Se apri questa pagina da WhatsApp e un pulsante non risponde</b>, tocca i tre puntini in alto e scegli <b>“Apri nel browser”</b>: da lì funziona tutto.</div>
 
   <a class="btn gold" href="#preventivo">🚗 Richiedi preventivo assicurativo</a>
+  <a class="btn ghost" href="#revisioni">🔎 Controlla le revisioni del tuo veicolo — gratis</a>
   <a class="btn ghost" href="#eventi">🎤 Eventi, cerimonie e cantanti</a>
 
   <div class="card" id="preventivo">
     <h2>Preventivo assicurativo</h2>
-    <p>Compila pochi dati: lo Studio prepara una scheda ordinata da inviare a Diego o a Gianni su WhatsApp, a tua scelta. Diego raccoglie e ordina le richieste scritte e le inoltra a Gianni: il preventivo vero lo prepara Gianni dopo aver verificato dati e documenti. Diego non vende polizze e non promette prezzi.</p>
+    <p>Compila pochi dati: lo Studio prepara una scheda ordinata da inviare a Diego su WhatsApp. Diego raccoglie e ordina le richieste scritte e le inoltra a Gianni: il preventivo vero lo prepara Gianni dopo aver verificato dati e documenti. Diego non vende polizze e non promette prezzi.</p>
 
     <label>Nome e cognome</label>
     <input id="nome" type="text" autocomplete="name" placeholder="Es. Mario Rossi">
@@ -96,6 +100,30 @@
   </div>
 
 
+
+  <div class="card" id="revisioni">
+    <h2>🔎 Controlla le revisioni del tuo veicolo — gratis</h2>
+    <p><b>Un servizio gratuito in più per te, direttamente dal telefono.</b> Questo pulsante ti porta sul <b>Portale dell'Automobilista</b>, il servizio ufficiale del <b>Ministero delle Infrastrutture e dei Trasporti</b>: è lo stesso controllo che usano le agenzie professionali, e puoi farlo da solo, senza pagare nulla e senza fare giri avanti e indietro tra le agenzie.</p>
+    <p style="margin-top:10px">A cosa serve? Con pochi dati puoi vedere le <b>revisioni registrate dal 1° giugno 2018</b> per un veicolo: <b>data della revisione, esito e chilometri rilevati</b>. È utile per:</p>
+    <ol class="steps">
+      <li>controllare quando scade la revisione del tuo veicolo;</li>
+      <li>valutare un'auto usata prima di comprarla, verificando revisioni e chilometri;</li>
+      <li>evitare giri, attese e costi inutili.</li>
+    </ol>
+    <p><b>Come si fa, passo passo:</b></p>
+    <ol class="steps">
+      <li>Tocca il pulsante giallo qui sotto.</li>
+      <li>Scegli il <b>tipo di veicolo</b> e scrivi la <b>targa</b>.</li>
+      <li>Copia il codice di sicurezza (<b>captcha</b>) che vedi sullo schermo.</li>
+      <li>Tocca “Cerca”: compariranno le revisioni registrate, con data, esito e chilometri.</li>
+    </ol>
+    <a class="btn gold" href="https://www.ilportaledellautomobilista.it/interrogazionistoricorevisioni/spa/">🔎 Apri il controllo revisioni gratuito</a>
+    <button class="btn ghost" id="copiaRevisioni" type="button" onclick="copiaLinkRevisioni()">Copia il link del controllo revisioni</button>
+    <div class="note">Questo controllo gratuito <b>non sostituisce l'agenzia o la Motorizzazione</b>: è un'informazione ufficiale per orientarti. Se hai un dubbio sul risultato, se la revisione è in scadenza o se ti serve una pratica, scrivici pure: Diego raccoglie le richieste scritte e le inoltra a Gianni, oppure puoi scrivere direttamente a Gianni. Nessun prezzo è promesso in questa pagina.</div>
+    <a class="btn green" href="https://wa.me/393514358403?text=Ciao%20Diego%2C%20ho%20controllato%20le%20revisioni%20del%20mio%20veicolo%20sul%20Portale%20dell%27Automobilista%20e%20vorrei%20un%20chiarimento%2Funa%20pratica.%20Puoi%20inoltrare%20la%20mia%20richiesta%20a%20Gianni%3F">💬 Dubbi o pratiche: scrivi a Diego</a>
+    <a class="btn green" href="https://wa.me/393773977691?text=Ciao%20Gianni%2C%20ho%20controllato%20le%20revisioni%20del%20mio%20veicolo%20sul%20Portale%20dell%27Automobilista%20e%20vorrei%20un%20chiarimento%2Funa%20pratica.">💬 Dubbi o pratiche: scrivi a Gianni</a>
+  </div>
+
   <div class="card" id="eventi">
     <h2>🎤 Eventi, cerimonie e cantanti</h2>
     <p>Gianni organizza eventi e porta i cantanti sul posto per matrimoni, compleanni, cerimonie, feste private e serate nei locali.</p><img src="IMG_20261219_104547.jpg" alt="Luciano Caldore e Manuel - Management Gianny Gala" style="width:100%;border:2px solid #d4af37;border-radius:16px;margin:14px 0"><p>Compila pochi dati: lo Studio prepara una scheda ordinata da inviare a Diego o a Gianni su WhatsApp, a tua scelta. Disponibilità e preventivo li conferma Gianni.</p>
@@ -120,7 +148,7 @@
     <input id="evCitta" type="text" placeholder="Es. Volla (Napoli)">
     <label>Numero di invitati (circa)</label>
     <input id="evInvitati" type="text" inputmode="numeric" placeholder="Es. 80">
-        <label>Cantante preferito (facoltativo)</label>
+    <label>Cantante preferito (facoltativo)</label>
     <input id="evCantante" type="text" placeholder="Se hai già un nome in mente">
     <label>Note (facoltativo)</label>
     <textarea id="evNote" rows="3" placeholder="Orario, tipo di musica, altre richieste…"></textarea>
@@ -252,7 +280,22 @@ function copiaSchedaEvento(){
     });
   }
 }
+
+function copiaLinkRevisioni(){
+  var link = "https://www.ilportaledellautomobilista.it/interrogazionistoricorevisioni/spa/";
+  var btn = document.getElementById("copiaRevisioni");
+  function fatto(){ if(btn) btn.textContent = "✅ Link copiato"; }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(link).then(fatto).catch(function(){ copiaFallback(link); fatto(); });
+  } else { copiaFallback(link); fatto(); }
+}
+function copiaFallback(testo){
+  var ta = document.createElement("textarea");
+  ta.value = testo; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); }catch(e){}
+  document.body.removeChild(ta);
+}
 </script>
 </body>
 </html>
-
