@@ -561,3 +561,190 @@ function copiaFallback(testo){
 </script>
 </body>
 </html>
+    "Data di nascita proprietario: " + dataIt(val("nascita")) + "\n" +
+    "Classe di merito: " + (val("classe") || "—") + "\n" +
+    "Prima classe (Bersani): " + val("bersani") + "\n" +
+    "Anni senza sinistri: " + (val("anni") || "—") + "\n" +
+    "Scadenza polizza attuale: " + dataIt(val("scadenza")) + "\n" +
+    "Garanzie desiderate: " + (garanzie.length ? garanzie.join(", ") : "RCA") + "\n\n" +
+    "Acconsento a essere ricontattato per questa richiesta.";
+  var scheda = document.getElementById("scheda");
+  scheda.textContent = testoScheda;
+  scheda.style.display = "block";
+  var invia = document.getElementById("invia");
+  invia.href = "https://wa.me/393514358403?text=" + encodeURIComponent("Ciao Diego, ti invio la mia richiesta dallo Studio Digitale Gianni & Diego, da inoltrare a Gianni.\n\n" + testoScheda);
+  invia.style.display = "block";
+  var inviaG=document.getElementById("inviaGianni"); inviaG.href="https://wa.me/393773977691?text="+encodeURIComponent("Ciao Gianni, ti invio la mia richiesta dallo Studio Digitale Gianni & Diego.\n\n"+testoScheda); inviaG.style.display="block";
+  document.getElementById("copia").style.display = "block";
+  scheda.scrollIntoView({behavior:"smooth", block:"center"});
+}
+function copiaScheda(){
+  if(!testoScheda) return;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(testoScheda).then(function(){
+      document.getElementById("copia").textContent = "✅ Scheda copiata";
+    });
+  }
+}
+var testoSchedaEvento = "";
+function preparaEvento(){
+  var errore = document.getElementById("erroreEvento");
+  var nome = val("evNome"), telefono = val("evTelefono"), tipo = val("evTipo");
+  if(!nome || !telefono || !tipo){
+    errore.textContent = "Compila nome, telefono WhatsApp e tipo di evento, poi tocca di nuovo “Prepara la scheda evento”.";
+    errore.style.display = "block"; return;
+  }
+  if(!document.getElementById("evConsenso").checked){
+    errore.textContent = "Metti la spunta al consenso per essere ricontattato, poi tocca di nuovo “Prepara la scheda evento”.";
+    errore.style.display = "block"; return;
+  }
+  errore.style.display = "none";
+  testoSchedaEvento =
+    "RICHIESTA EVENTO / CERIMONIA / CANTANTI\n" +
+    "Studio Digitale Gianni & Diego\n\n" +
+    "Nome: " + nome + "\n" +
+    "Telefono WhatsApp: " + telefono + "\n" +
+    "Tipo di evento: " + tipo + "\n" +
+    "Data: " + dataIt(val("evData")) + "\n" +
+    "Città / luogo: " + (val("evCitta") || "—") + "\n" +
+    "Invitati (circa): " + (val("evInvitati") || "—") + "\n" +
+    "Cantante preferito: " + (val("evCantante") || "—") + "\n" +
+    "Note: " + (val("evNote") || "—") + "\n\n" +
+    "Acconsento a essere ricontattato per questa richiesta. Disponibilità e preventivo da confermare.";
+  var scheda = document.getElementById("schedaEvento");
+  scheda.textContent = testoSchedaEvento;
+  scheda.style.display = "block";
+  var invia = document.getElementById("inviaEvento");
+  invia.href = "https://wa.me/393514358403?text=" + encodeURIComponent("Ciao Diego, ti invio la mia richiesta evento dallo Studio Digitale Gianni & Diego, da inoltrare a Gianni.\n\n" + testoSchedaEvento);
+  invia.style.display = "block";
+  var inviaEG=document.getElementById("inviaEventoGianni"); inviaEG.href="https://wa.me/393773977691?text="+encodeURIComponent("Ciao Gianni, ti invio la mia richiesta evento dallo Studio Digitale Gianni & Diego.\n\n"+testoSchedaEvento); inviaEG.style.display="block";
+  document.getElementById("copiaEvento").style.display = "block";
+  scheda.scrollIntoView({behavior:"smooth", block:"center"});
+}
+function copiaSchedaEvento(){
+  if(!testoSchedaEvento) return;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(testoSchedaEvento).then(function(){
+      document.getElementById("copiaEvento").textContent = "✅ Scheda copiata";
+    });
+  }
+}
+
+var testoSchedaPromemoria = "";
+function preparaPromemoria(){
+  var errore = document.getElementById("errorePromemoria");
+  var nome = val("prNome"), telefono = val("prTelefono"), targa = val("prTarga").toUpperCase();
+  var polizza = val("prPolizza"), revisione = val("prRevisione"), patente = val("prPatente");
+  if(!nome || !telefono || !targa){
+    errore.textContent = "Compila nome, telefono WhatsApp e targa, poi tocca di nuovo “Prepara scheda promemoria”.";
+    errore.style.display = "block"; return;
+  }
+  if(!polizza && !revisione && !patente){
+    errore.textContent = "Inserisci almeno una scadenza tra polizza, revisione e patente, poi tocca di nuovo “Prepara scheda promemoria”.";
+    errore.style.display = "block"; return;
+  }
+  if(!document.getElementById("prConsenso").checked){
+    errore.textContent = "Metti la spunta al consenso per essere ricontattato, poi tocca di nuovo “Prepara scheda promemoria”.";
+    errore.style.display = "block"; return;
+  }
+  errore.style.display = "none";
+  testoSchedaPromemoria =
+    "PROMEMORIA SCADENZE\n" +
+    "Studio Digitale Gianni & Diego\n\n" +
+    "Nome: " + nome + "\n" +
+    "Telefono WhatsApp: " + telefono + "\n" +
+    "Targa: " + targa + "\n" +
+    "Scadenza polizza: " + dataIt(polizza) + "\n" +
+    "Scadenza revisione: " + dataIt(revisione) + "\n" +
+    "Scadenza patente: " + dataIt(patente) + "\n\n" +
+    "Vorrei essere ricordato prima di queste scadenze. Acconsento a essere ricontattato per questo promemoria.";
+  var scheda = document.getElementById("schedaPromemoria");
+  scheda.textContent = testoSchedaPromemoria;
+  scheda.style.display = "block";
+  var invia = document.getElementById("inviaPromemoria");
+  invia.href = "https://wa.me/393514358403?text=" + encodeURIComponent("Ciao Diego, ti invio la mia richiesta promemoria scadenze dallo Studio Digitale Gianni & Diego, da inoltrare a Gianni. Mi confermate la presa in carico?\n\n" + testoSchedaPromemoria);
+  invia.style.display = "block";
+  var inviaG = document.getElementById("inviaPromemoriaGianni");
+  inviaG.href = "https://wa.me/393773977691?text=" + encodeURIComponent("Ciao Gianni, ti invio la mia richiesta promemoria scadenze dallo Studio Digitale Gianni & Diego. Mi confermi la presa in carico?\n\n" + testoSchedaPromemoria);
+  inviaG.style.display = "block";
+  document.getElementById("copiaPromemoria").style.display = "block";
+  scheda.scrollIntoView({behavior:"smooth", block:"center"});
+}
+function copiaSchedaPromemoria(){
+  if(!testoSchedaPromemoria) return;
+  var btn = document.getElementById("copiaPromemoria");
+  function fatto(){ if(btn) btn.textContent = "✅ Scheda copiata"; }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(testoSchedaPromemoria).then(fatto).catch(function(){ copiaFallback(testoSchedaPromemoria); fatto(); });
+  } else { copiaFallback(testoSchedaPromemoria); fatto(); }
+}
+
+var testoSchedaAuto = "";
+function preparaAuto(){
+  var errore = document.getElementById("erroreAuto");
+  var nome = val("auNome"), telefono = val("auTelefono");
+  var marca = val("auMarca"), modello = val("auModello"), anno = val("auAnno"), km = val("auKm");
+  if(!marca || !modello || !anno || !km || !telefono){
+    errore.textContent = "Compila marca, modello, anno, chilometri e telefono WhatsApp, poi tocca di nuovo “Prepara scheda auto”.";
+    errore.style.display = "block"; return;
+  }
+  if(!document.getElementById("auConsenso").checked){
+    errore.textContent = "Metti la spunta al consenso per essere ricontattato, poi tocca di nuovo “Prepara scheda auto”.";
+    errore.style.display = "block"; return;
+  }
+  errore.style.display = "none";
+  testoSchedaAuto =
+    "AUTO DA VENDERE — RICHIESTA VALUTAZIONE\n" +
+    "Studio Digitale Gianni & Diego\n\n" +
+    "Nome: " + (nome || "—") + "\n" +
+    "Telefono WhatsApp: " + telefono + "\n" +
+    "Marca: " + marca + "\n" +
+    "Modello: " + modello + "\n" +
+    "Anno: " + anno + "\n" +
+    "Chilometri: " + km + " km\n" +
+    "Carburante: " + (val("auCarburante") || "—") + "\n" +
+    "Cambio: " + (val("auCambio") || "—") + "\n" +
+    "Prezzo richiesto: " + (val("auPrezzo") ? val("auPrezzo") + " €" : "—") + "\n" +
+    "Città: " + (val("auCitta") || "—") + "\n" +
+    "Note / stato auto: " + (val("auNote") || "—") + "\n\n" +
+    "Allego in questa chat WhatsApp 3-4 foto dell'auto: davanti, dietro, interno e cruscotto con i chilometri.\n" +
+    "Acconsento a essere ricontattato per questa richiesta. Valutazione da confermare dopo scheda, foto e documenti.";
+  var scheda = document.getElementById("schedaAuto");
+  scheda.textContent = testoSchedaAuto;
+  scheda.style.display = "block";
+  var invia = document.getElementById("inviaAuto");
+  invia.href = "https://wa.me/393514358403?text=" + encodeURIComponent("Ciao Diego, ho un'auto da vendere e ti invio la scheda dallo Studio Digitale Gianni & Diego, da inoltrare a Gianni. Ora ti allego anche le foto dell'auto.\n\n" + testoSchedaAuto);
+  invia.style.display = "block";
+  var inviaG = document.getElementById("inviaAutoGianni");
+  inviaG.href = "https://wa.me/393773977691?text=" + encodeURIComponent("Ciao Gianni, ho un'auto da vendere e ti invio la scheda dallo Studio Digitale Gianni & Diego. Ora ti allego anche le foto dell'auto.\n\n" + testoSchedaAuto);
+  inviaG.style.display = "block";
+  document.getElementById("copiaAuto").style.display = "block";
+  scheda.scrollIntoView({behavior:"smooth", block:"center"});
+}
+function copiaSchedaAuto(){
+  if(!testoSchedaAuto) return;
+  var btn = document.getElementById("copiaAuto");
+  function fatto(){ if(btn) btn.textContent = "✅ Scheda copiata"; }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(testoSchedaAuto).then(fatto).catch(function(){ copiaFallback(testoSchedaAuto); fatto(); });
+  } else { copiaFallback(testoSchedaAuto); fatto(); }
+}
+
+function copiaLinkRevisioni(){
+  var link = "https://www.ilportaledellautomobilista.it/interrogazionistoricorevisioni/spa/";
+  var btn = document.getElementById("copiaRevisioni");
+  function fatto(){ if(btn) btn.textContent = "✅ Link copiato"; }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(link).then(fatto).catch(function(){ copiaFallback(link); fatto(); });
+  } else { copiaFallback(link); fatto(); }
+}
+function copiaFallback(testo){
+  var ta = document.createElement("textarea");
+  ta.value = testo; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); }catch(e){}
+  document.body.removeChild(ta);
+}
+</script>
+</body>
+</html>
