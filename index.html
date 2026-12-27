@@ -491,6 +491,8 @@ function copiaFallback(testo){
   try{ document.execCommand("copy"); }catch(e){}
   document.body.removeChild(ta);
 }
-</script>
+if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}
+let p;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();p=e;let b=document.createElement('button');b.textContent='📲 Installa Gianni e Diego';b.style.cssText='position:fixed;bottom:90px;right:16px;z-index:9999;background:#ffb703;color:#071a3a;font-weight:800;padding:14px 18px;border-radius:14px;border:0';b.onclick=async()=>{b.remove();p.prompt();await p.userChoice;};document.body.appendChild(b);});
+   </script>
 </body>
 </html>
