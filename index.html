@@ -105,7 +105,24 @@
   </div>
 
 
-
+  <div class="card" id="preventivo-foto">
+    <h2>📷 Preventivo facile con foto</h2>
+    <p><b>Per chi preferisce non compilare tanti campi.</b> Prepara tre foto chiare: <b>1) libretto del veicolo, 2) documento di riconoscimento, 3) polizza attuale</b>. Poi tocca il pulsante WhatsApp e allega le foto nella chat.</p>
+    <p style="margin-top:10px">Le foto <b>non vengono salvate in questa pagina</b>: le invii tu, solo se vuoi, direttamente all'agenzia su WhatsApp. Invia solo i documenti richiesti, mai password, codici o dati bancari. Il preventivo vero lo prepara Gianni dopo aver verificato dati e documenti: Diego raccoglie e ordina le richieste, non vende polizze e non promette prezzi.</p>
+    <label>Nome e cognome</label>
+    <input id="fotoNome" type="text" autocomplete="name" placeholder="Es. Mario Rossi">
+    <label>Telefono WhatsApp</label>
+    <input id="fotoTelefono" type="tel" autocomplete="tel" placeholder="Es. 333 1234567">
+    <div class="check"><input type="checkbox" id="fotoConsenso"><span>Ho letto e acconsento a inviare le foto dei documenti all'agenzia per questa richiesta di preventivo e a essere ricontattato.</span></div>
+    <button class="btn blue" type="button" onclick="preparaFoto()">📷 Prepara invio foto</button>
+    <div class="err" id="fotoErrore"></div>
+    <a class="btn green" id="fotoDiego" href="#" style="display:none">💬 Invia foto a Diego su WhatsApp</a>
+    <a class="btn green" id="fotoGianni" href="#" style="display:none">💬 Invia foto a Gianni su WhatsApp</a>
+    <p style="margin-top:10px;font-size:15px;color:#cfe0ff">Dopo aver toccato WhatsApp, allega nella chat le tre foto: libretto, documento e polizza attuale.</p>
+    <a class="btn gold" href="https://www.ivass.it/consumatori/preventivatore/index.html" target="_blank" rel="noopener">⚖️ Preventivatore pubblico IVASS</a>
+    <p style="margin-top:10px;font-size:15px;color:#cfe0ff">Strumento pubblico e gratuito IVASS per confrontare il contratto base RCA. Il confronto aiuta l'agenzia, ma il preventivo finale lo conferma Gianni.</p>
+  </div>
+  
   <div class="card" id="revisioni">
     <h2>🔎 Controlla le revisioni del tuo veicolo — gratis</h2>
     <p><b>Un servizio gratuito in più per te, direttamente dal telefono.</b> Questo pulsante ti porta sul <b>Portale dell'Automobilista</b>, il servizio ufficiale del <b>Ministero delle Infrastrutture e dei Trasporti</b>: è lo stesso controllo che usano le agenzie professionali, e puoi farlo da solo, senza pagare nulla e senza fare giri avanti e indietro tra le agenzie.</p>
