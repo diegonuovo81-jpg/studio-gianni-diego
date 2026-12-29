@@ -512,6 +512,21 @@ function copiaFallback(testo){
 }
 if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}
 let p;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();p=e;let b=document.createElement('button');b.textContent='📲 Installa Gianni e Diego';b.style.cssText='position:fixed;bottom:90px;right:16px;z-index:9999;background:#ffb703;color:#071a3a;font-weight:800;padding:14px 18px;border-radius:14px;border:0';b.onclick=async()=>{b.remove();p.prompt();await p.userChoice;};document.body.appendChild(b);});
-   </script>
+   function preparaFoto(){
+  const nome=document.getElementById('fotoNome').value.trim();
+  const tel=document.getElementById('fotoTelefono').value.trim();
+  const ok=document.getElementById('fotoConsenso').checked;
+  const err=document.getElementById('fotoErrore');
+  if(!nome||!tel||!ok){err.textContent='Compila nome, telefono e consenso per continuare.';return;}
+  err.textContent='';
+  const testo='Ciao, sono '+nome+'. Richiesta preventivo RCA con foto. Telefono: '+tel+'. Allego ora in questa chat: 1) libretto del veicolo, 2) documento di riconoscimento, 3) polizza attuale. Acconsento a essere ricontattato per questa richiesta.';
+  const enc=encodeURIComponent(testo);
+  const d=document.getElementById('fotoDiego');
+  const g=document.getElementById('fotoGianni');
+  d.href='https://wa.me/393514358403?text='+enc;
+  g.href='https://wa.me/393773977691?text='+enc;
+  d.style.display='block';g.style.display='block';
+ }
+                                    </script>
 </body>
 </html>
